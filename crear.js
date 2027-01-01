@@ -16,10 +16,22 @@ function azar(semilla) {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647)
 }
 
-// Los dibujos cambian de color al ritmo del banner: cuarto dorado, commits verdes y pantalla azul.
-// "currentColor" es el color del momento y lo que no lleva "fill" usa su versión más clara.
-const COLORES = `.k{animation:k 16.7s linear infinite}
-@keyframes k{0%,12.9%,87.1%,100%{color:#ffae3b;fill:#ffe0a0}18%,51.1%{color:#39d353;fill:#9df5b4}56.2%,82%{color:#6d97ff;fill:#c9d6ff}}`
+// Los tres colores del banner: cuarto dorado, commits verdes y pantalla azul.
+// El segundo de cada par es su versión más clara.
+const COLORES = [['#ffae3b', '#ffe0a0'], ['#39d353', '#9df5b4'], ['#6d97ff', '#c9d6ff']]
+
+// Mezcla dos colores: 0 es el primero y 1 el segundo
+function mezcla(a, b, t) {
+  const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))
+  const [x, y] = [n(a), n(b)]
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('')
+}
+
+// Color según la posición: 0 es dorado, 0.5 es verde y 1 es azul. Devuelve el normal y el claro.
+function color(p) {
+  const q = Math.min(0.9999, Math.max(0, p)) * 2, i = Math.floor(q)
+  return [0, 1].map(k => mezcla(COLORES[i][k], COLORES[i + 1][k], q - i))
+}
 
 const LETRA = `font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif" font-weight="700"`
 
@@ -37,24 +49,24 @@ function lenguajes(lista) {
     usado += largo(t) + hueco
   }
 
-  const tonos = [0.12, 0.24, 0.17, 0.3]
+  const tonos = [0.20, 0.41, 0.29, 0.51]
   const h = filas.length * (alto + hueco) - hueco
   let s = '', n = 0
   filas.forEach((fila, f) => {
     const extra = (ancho - hueco * (fila.length - 1) - fila.reduce((a, t) => a + largo(t), 0)) / fila.length
     let x = 0
     for (const t of fila) {
-      const w = largo(t) + extra, y = f * (alto + hueco), espera = ((x + w / 2) / ancho * 1.6 + f * 0.25 - 8).toFixed(2)
+      const w = largo(t) + extra, y = f * (alto + hueco), espera = ((x + w / 2) / ancho * 1.6 + f * 0.25 - 8).toFixed(2), [tono] = color((x + w / 2) / ancho)
       const caja = `x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${alto}" rx="12"`
-      s += `<rect ${caja} fill="#0c141d"/><rect ${caja} fill="currentColor" fill-opacity="${tonos[n++ % 4]}" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><rect class="b" style="animation-delay:${espera}s" ${caja} fill="currentColor" fill-opacity=".42"/>` +
+      s += `<rect ${caja} fill="#0c141d"/><rect ${caja} fill="${tono}" fill-opacity="${tonos[n++ % 4]}" stroke="${tono}" stroke-opacity=".5" stroke-width="1.5"/><rect class="b" style="animation-delay:${espera}s" ${caja} fill="${tono}" fill-opacity=".42"/>` +
         `<text x="${(x + w / 2).toFixed(1)}" y="${y + alto / 2 + 1}" ${LETRA} font-size="${Math.min(30, (w - 24) / (t.length * 0.58)).toFixed(1)}" fill="#fff" text-anchor="middle" dominant-baseline="central">${limpio(t)}</text>\n`
       x += w + hueco
     }
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${ancho + 2} ${h + 2}" role="img" aria-label="${limpio(lista.join(', '))}">
-<style>${COLORES}
+<style>
 .b{opacity:0;animation:b 8s ease-in-out infinite}@keyframes b{0%,22%,100%{opacity:0}9%{opacity:1}}</style>
-<g class="k">${s}</g></svg>
+${s}</svg>
 `
 }
 
@@ -63,18 +75,17 @@ function caida(turno) {
   const r = azar(31 + turno * 7)
   let s = ''
   for (let i = 0; i < 20; i++) {
-    const x = 60 + r() * 780, lado = 6 + r() * 9, claro = r() < 0.33
+    const x = 60 + r() * 780, lado = 6 + r() * 9, tono = color(x / 900)[r() < 0.33 ? 1 : 0]
     const espera = (-(i + r()) * 0.25).toFixed(2)
-    s += `<g class="c" style="animation-delay:${espera}s;--g:${(r() * 300 - 150).toFixed(0)}deg"><rect x="${x.toFixed(1)}" y="0" width="${lado.toFixed(1)}" height="${lado.toFixed(1)}" rx="2.5"${claro ? '' : ' fill="currentColor"'}/></g>\n`
+    s += `<g class="c" style="animation-delay:${espera}s;--g:${(r() * 300 - 150).toFixed(0)}deg"><rect x="${x.toFixed(1)}" y="0" width="${lado.toFixed(1)}" height="${lado.toFixed(1)}" rx="2.5" fill="${tono}"/></g>\n`
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64">
 <style>
-${COLORES}
 .c{opacity:0;animation:c 5s cubic-bezier(.45,.1,.75,.7) infinite}.c rect{transform-box:fill-box;transform-origin:center;animation:g 5s linear infinite}
 @keyframes c{0%{opacity:0;transform:translateY(-16px)}8%{opacity:1}32%{opacity:1}42%,100%{opacity:0;transform:translateY(66px)}}
 @keyframes g{to{transform:rotate(360deg)}}
 </style>
-<g class="k">${s}</g></svg>
+${s}</svg>
 `
 }
 
@@ -102,7 +113,7 @@ function cuadritos(palabra) {
   const usados = letras.length * 6 - 1
   const columnas = Math.max(53, usados + 4), filas = 11, paso = 17
   const inicio = Math.floor((columnas - usados) / 2)
-  const tonos = ['fill="currentColor" fill-opacity=".68"', 'fill="currentColor"', 'fill="currentColor"', '']
+  const pinta = (c, t) => t ? `fill="${color(c / columnas)[t > 2 ? 1 : 0]}"` : `fill="${color(c / columnas)[0]}" fill-opacity=".68"`
   const r = azar(77)
   let fondo = '', letra = ''
 
@@ -110,14 +121,13 @@ function cuadritos(palabra) {
     const k = c - inicio, l = letras[Math.floor(k / 6)]
     const prendido = k >= 0 && l && k % 6 < 5 && f > 1 && f < 9 && PIXEL[l].split(' ')[f - 2][k % 6] === '1'
     const sitio = `x="${c * paso + 14}" y="${f * paso + 14}" width="14" height="14" rx="3"`
-    if (prendido) letra += `<rect class="l" ${sitio} ${tonos[Math.floor(r() * 4)]} style="animation-delay:${(c * 0.045 + r() * 0.25 - 7).toFixed(2)}s"/>`
-    else if (r() < 0.13) fondo += `<rect class="b" ${sitio} fill="currentColor" fill-opacity="${r() < 0.6 ? 0.28 : 0.45}" style="animation-delay:${(-r() * 5).toFixed(2)}s"/>`
+    if (prendido) letra += `<rect class="l" ${sitio} ${pinta(c, Math.floor(r() * 4))} style="animation-delay:${(c * 0.045 + r() * 0.25 - 7).toFixed(2)}s"/>`
+    else if (r() < 0.13) fondo += `<rect class="b" ${sitio} fill="${color(c / columnas)[0]}" fill-opacity="${r() < 0.6 ? 0.28 : 0.45}" style="animation-delay:${(-r() * 5).toFixed(2)}s"/>`
   }
 
   const w = columnas * paso + 25, h = filas * paso + 25
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${limpio(palabra)}">
 <style>
-${COLORES}
 rect{transform-box:fill-box;transform-origin:center}
 .l{animation:l 9s infinite}.b{animation:b 5s ease-in-out infinite}.o{animation:o 9s linear infinite}
 @keyframes l{0%,2%{opacity:0;transform:translateY(-46px) scale(.3)}8%{opacity:1;transform:translateY(0) scale(1.25)}11%,44%{opacity:1;transform:none}47%{transform:translateY(-6px) scale(1.15)}50%,84%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(34px) scale(.3)}}
@@ -128,8 +138,8 @@ rect{transform-box:fill-box;transform-origin:center}
 <linearGradient id="g"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="c"><rect width="${w}" height="${h}" rx="18"/></clipPath></defs>
 <g clip-path="url(#c)"><rect width="${w}" height="${h}" fill="#0b111b"/><rect x="14" y="14" width="${columnas * paso - 1}" height="${filas * paso - 1}" fill="url(#p)"/>
-<g class="k">${fondo}
-${letra}</g>
+${fondo}
+${letra}
 <rect class="o" width="180" height="${h}" fill="url(#g)"/></g>
 </svg>
 `
@@ -143,18 +153,17 @@ function semilla(nombre) {
 }
 
 // Sello de un proyecto: cuadritos que se reflejan a los dos lados
-function sello(repo) {
+function sello(repo, [tono, claro]) {
   const r = azar(semilla(repo))
   for (let i = 0; i < 5; i++) r()
-  const lado = 7, paso = 15, tonos = ['fill="currentColor" fill-opacity=".68"', 'fill="currentColor"', '']
+  const lado = 7, paso = 15, tonos = [`fill="${tono}" fill-opacity=".68"`, `fill="${tono}"`, `fill="${claro}"`]
   let s = ''
   for (let f = 0; f < lado; f++) for (let c = 0; c < 4; c++) {
-    const prendido = r() < 0.3 + c * 0.12, color = prendido ? tonos[Math.floor(r() * 3)] : 'fill="currentColor" fill-opacity=".1"'
+    const prendido = r() < 0.3 + c * 0.12, color = prendido ? tonos[Math.floor(r() * 3)] : `fill="${tono}" fill-opacity=".1"`
     for (const x of new Set([c, lado - 1 - c])) s += `<rect x="${13 + x * paso}" y="${13 + f * paso}" width="12.5" height="12.5" rx="3" ${color}/>`
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<style>${COLORES}</style>
-<rect width="128" height="128" rx="24" fill="#0c1422"/><g class="k"><rect width="128" height="128" rx="24" fill="currentColor" fill-opacity=".09"/>${s}</g>
+<rect width="128" height="128" rx="24" fill="#0c1422"/><rect width="128" height="128" rx="24" fill="${tono}" fill-opacity=".09"/>${s}
 </svg>
 `
 }
@@ -169,7 +178,7 @@ function ciudad(proyectos) {
   const sitios = []
   for (let i = 0; i < lado; i++) for (let j = 0; j < lado; j++) sitios.push({ i, j, pisos: r() < 0.45 ? 1 : 0, orden: r() })
   const torres = [...sitios].sort((p, q) => p.orden - q.orden)
-  proyectos.forEach((p, n) => { torres[n].pisos = 2 + semilla(p.repo) % (maximo - 1); torres[n].torre = true })
+  proyectos.forEach((p, n) => { torres[n].pisos = 2 + semilla(p.repo) % (maximo - 1); torres[n].tono = COLORES[n % 3] })
 
   const P = (...v) => v.map(([x, y]) => `${(x * a).toFixed(1)} ${(y * l).toFixed(1)}`).join('L')
   const cubo = `<path d="M${P([0, 0], [-1, -0.5], [-1, -1.5], [0, -1])}z" fill="currentColor"/><path d="M${P([0, 0], [-1, -0.5], [-1, -1.5], [0, -1])}z" fill="#050a14" opacity=".42"/>` +
@@ -179,21 +188,22 @@ function ciudad(proyectos) {
   let s = ''
   for (let n = 0; n < 13; n++) {
     const t = 5 + r() * 7
-    s += `<g class="ll" style="animation-delay:${(-r() * 9).toFixed(2)}s"><rect x="${(8 + r() * 156).toFixed(1)}" y="0" width="${t.toFixed(1)}" height="${t.toFixed(1)}" rx="2"${r() < 0.4 ? '' : ' fill="currentColor"'}/></g>\n`
+    s += `<g class="ll" style="animation-delay:${(-r() * 9).toFixed(2)}s"><rect x="${(8 + r() * 156).toFixed(1)}" y="0" width="${t.toFixed(1)}" height="${t.toFixed(1)}" rx="2" fill="${COLORES[n % 3][r() < 0.4 ? 1 : 0]}"/></g>\n`
   }
-  sitios.sort((p, q) => p.i + p.j - q.i - q.j).forEach(({ i, j, pisos, torre }) => {
+  sitios.sort((p, q) => p.i + p.j - q.i - q.j).forEach(({ i, j, pisos, tono }) => {
     const x = (ancho / 2 + (i - j) * a).toFixed(1), y = alto - 4 - (2 * lado - 2 - i - j) * l / 2
-    const espera = (-r() * 10).toFixed(2)
+    const espera = (-r() * 10).toFixed(2), [base, claro] = tono || ['#2b3a5c', '#3d5080']
+    s += `<g color="${base}" fill="${claro}">`
     s += `<path transform="translate(${x} ${y.toFixed(1)})" d="M${P([0, 0], [-1, -0.5], [0, -1], [1, -0.5])}z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-opacity=".3"/>`
     for (let k = 0; k < pisos; k++) {
-      const clase = torre && k === pisos - 1 ? 'u2' : torre && k === pisos - 2 ? 'u1' : ''
+      const clase = tono && k === pisos - 1 ? 'u2' : tono && k === pisos - 2 ? 'u1' : ''
       const pieza = `<use href="#q" x="${x}" y="${(y - k * l).toFixed(1)}"/>`
       s += clase ? `<g class="${clase}" style="animation-delay:${espera}s">${pieza}</g>` : pieza
     }
-    s += '\n'
+    s += '</g>\n'
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${alto}">
-<style>${COLORES}
+<style>
 .ll{opacity:0;animation:ll 9s linear infinite}.ll rect{transform-box:fill-box;transform-origin:center;animation:g 6s linear infinite}
 .u1{animation:u1 10s cubic-bezier(.5,0,.8,.6) infinite}.u2{animation:u2 10s cubic-bezier(.5,0,.8,.6) infinite}
 @keyframes g{to{transform:rotate(360deg)}}
@@ -202,7 +212,7 @@ function ciudad(proyectos) {
 @keyframes u2{0%,7%{opacity:0;transform:translateY(-190px)}10%{opacity:1}16%,82%{opacity:1;transform:none}89%,100%{opacity:0;transform:translateY(-40px)}}
 </style>
 <defs><g id="q">${cubo}</g></defs>
-<g class="k">${s}</g></svg>
+${s}</svg>
 `
 }
 
@@ -248,7 +258,7 @@ ${datos.linkedin ? `<a href="${datos.linkedin}">${cierre}</a>\n\n[Escríbeme por
 }
 
 for (const a of fs.readdirSync(carpeta)) if (/^(proyecto|caida)-.*\.svg$/.test(a)) fs.unlinkSync(path.join(carpeta, a))
-datos.proyectos.forEach(p => guardar(archivo(p), sello(p.repo)))
+datos.proyectos.forEach((p, n) => guardar(archivo(p), sello(p.repo, COLORES[n % 3])))
 guardar('lenguajes.svg', lenguajes(datos.lenguajes))
 for (const n of [1, 2]) guardar(`caida-${n}.svg`, caida(n))
 guardar('ciudad.svg', ciudad(datos.proyectos))
