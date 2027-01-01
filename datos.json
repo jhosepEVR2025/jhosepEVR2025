@@ -19,30 +19,32 @@
     {
       "nombre": "Patitas 3D",
       "repo": "patitas-3d-login",
-      "texto": "Un login con un perrito que se tapa los ojos cuando escribes tu contraseña.",
-      "dibujo": "patitas"
+      "texto": "Un login con un perrito que se tapa los ojos cuando escribes tu contraseña."
     },
     {
       "nombre": "Máquina 404",
       "repo": "maquina-404",
-      "texto": "Una página de error que se juega: la cápsula que atrapas te lleva a otra página.",
-      "dibujo": "maquina"
+      "texto": "Una página de error que se juega: la cápsula que atrapas te lleva a otra página."
     },
     {
       "nombre": "Robot de lenguajes",
       "repo": "robot-de-lenguajes",
-      "texto": "Cada lenguaje que sabes es una parte del robot. Si lo apagas, esa parte se cae.",
-      "dibujo": "robot"
+      "texto": "Cada lenguaje que sabes es una parte del robot. Si lo apagas, esa parte se cae."
     },
     {
       "nombre": "Valle vivo",
       "repo": "-valle-vivo",
-      "texto": "Un fondo 3D que cambia con la hora, el clima y la estación del año.",
-      "dibujo": "valle"
+      "texto": "Un fondo 3D que cambia con la hora, el clima y la estación del año."
+    },
+    {
+      "nombre": "Novedades Vanessa",
+      "repo": "novedades-vanessa",
+      "texto": "Demo de una tienda online."
+    },
+    {
+      "nombre": "Ghost Dev",
+      "repo": "ghost-dev",
+      "texto": "Demo de mi portafolio."
     }
-  ],
-  "demos": [
-    { "repo": "novedades-vanessa", "texto": "Demo de una tienda online" },
-    { "repo": "ghost-dev", "texto": "Demo de mi portafolio" }
   ]
 }
