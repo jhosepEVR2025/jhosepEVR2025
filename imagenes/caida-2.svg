@@ -1,27 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64">
 <style>
+.k{animation:k 16.7s linear infinite}
+@keyframes k{0%,12.9%,87.1%,100%{color:#ffae3b;fill:#ffe0a0}18%,51.1%{color:#39d353;fill:#9df5b4}56.2%,82%{color:#6d97ff;fill:#c9d6ff}}
 .c{opacity:0;animation:c 5s cubic-bezier(.45,.1,.75,.7) infinite}.c rect{transform-box:fill-box;transform-origin:center;animation:g 5s linear infinite}
 @keyframes c{0%{opacity:0;transform:translateY(-16px)}8%{opacity:1}32%{opacity:1}42%,100%{opacity:0;transform:translateY(66px)}}
 @keyframes g{to{transform:rotate(360deg)}}
 </style>
-<g class="c" style="animation-delay:-0.16s;--g:142deg"><rect x="60.3" y="0" width="14.3" height="14.3" rx="2.5" fill="#26a641"/></g>
-<g class="c" style="animation-delay:-0.39s;--g:-132deg"><rect x="725.5" y="0" width="7.1" height="7.1" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-0.64s;--g:-28deg"><rect x="260.9" y="0" width="9.4" height="9.4" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-0.81s;--g:-148deg"><rect x="712.5" y="0" width="7.8" height="7.8" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-1.22s;--g:-127deg"><rect x="673.8" y="0" width="14.1" height="14.1" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-1.43s;--g:16deg"><rect x="615.2" y="0" width="7.2" height="7.2" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-1.53s;--g:-113deg"><rect x="812.3" y="0" width="8.7" height="8.7" rx="2.5" fill="#7df09a"/></g>
-<g class="c" style="animation-delay:-1.90s;--g:-18deg"><rect x="661.0" y="0" width="10.2" height="10.2" rx="2.5" fill="#26a641"/></g>
-<g class="c" style="animation-delay:-2.23s;--g:-54deg"><rect x="151.1" y="0" width="7.9" height="7.9" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-2.32s;--g:42deg"><rect x="271.3" y="0" width="9.8" height="9.8" rx="2.5" fill="#7df09a"/></g>
-<g class="c" style="animation-delay:-2.59s;--g:-100deg"><rect x="444.0" y="0" width="10.5" height="10.5" rx="2.5" fill="#7df09a"/></g>
-<g class="c" style="animation-delay:-2.98s;--g:68deg"><rect x="444.4" y="0" width="14.0" height="14.0" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-3.09s;--g:-30deg"><rect x="613.3" y="0" width="12.3" height="12.3" rx="2.5" fill="#26a641"/></g>
-<g class="c" style="animation-delay:-3.41s;--g:-54deg"><rect x="238.6" y="0" width="14.8" height="14.8" rx="2.5" fill="#26a641"/></g>
-<g class="c" style="animation-delay:-3.53s;--g:102deg"><rect x="474.8" y="0" width="8.6" height="8.6" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-3.82s;--g:48deg"><rect x="762.0" y="0" width="9.1" height="9.1" rx="2.5" fill="#26a641"/></g>
-<g class="c" style="animation-delay:-4.25s;--g:-129deg"><rect x="256.4" y="0" width="11.8" height="11.8" rx="2.5" fill="#7df09a"/></g>
-<g class="c" style="animation-delay:-4.49s;--g:146deg"><rect x="317.0" y="0" width="7.2" height="7.2" rx="2.5" fill="#39d353"/></g>
-<g class="c" style="animation-delay:-4.52s;--g:30deg"><rect x="445.1" y="0" width="13.1" height="13.1" rx="2.5" fill="#7df09a"/></g>
-<g class="c" style="animation-delay:-4.78s;--g:58deg"><rect x="114.0" y="0" width="10.9" height="10.9" rx="2.5" fill="#7df09a"/></g>
-</svg>
+<g class="k"><g class="c" style="animation-delay:-0.16s;--g:142deg"><rect x="60.3" y="0" width="14.3" height="14.3" rx="2.5"/></g>
+<g class="c" style="animation-delay:-0.39s;--g:-132deg"><rect x="725.5" y="0" width="7.1" height="7.1" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-0.64s;--g:-28deg"><rect x="260.9" y="0" width="9.4" height="9.4" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-0.81s;--g:-148deg"><rect x="712.5" y="0" width="7.8" height="7.8" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-1.22s;--g:-127deg"><rect x="673.8" y="0" width="14.1" height="14.1" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-1.43s;--g:16deg"><rect x="615.2" y="0" width="7.2" height="7.2" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-1.53s;--g:-113deg"><rect x="812.3" y="0" width="8.7" height="8.7" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-1.90s;--g:-18deg"><rect x="661.0" y="0" width="10.2" height="10.2" rx="2.5"/></g>
+<g class="c" style="animation-delay:-2.23s;--g:-54deg"><rect x="151.1" y="0" width="7.9" height="7.9" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-2.32s;--g:42deg"><rect x="271.3" y="0" width="9.8" height="9.8" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-2.59s;--g:-100deg"><rect x="444.0" y="0" width="10.5" height="10.5" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-2.98s;--g:68deg"><rect x="444.4" y="0" width="14.0" height="14.0" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-3.09s;--g:-30deg"><rect x="613.3" y="0" width="12.3" height="12.3" rx="2.5"/></g>
+<g class="c" style="animation-delay:-3.41s;--g:-54deg"><rect x="238.6" y="0" width="14.8" height="14.8" rx="2.5"/></g>
+<g class="c" style="animation-delay:-3.53s;--g:102deg"><rect x="474.8" y="0" width="8.6" height="8.6" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-3.82s;--g:48deg"><rect x="762.0" y="0" width="9.1" height="9.1" rx="2.5"/></g>
+<g class="c" style="animation-delay:-4.25s;--g:-129deg"><rect x="256.4" y="0" width="11.8" height="11.8" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-4.49s;--g:146deg"><rect x="317.0" y="0" width="7.2" height="7.2" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-4.52s;--g:30deg"><rect x="445.1" y="0" width="13.1" height="13.1" rx="2.5" fill="currentColor"/></g>
+<g class="c" style="animation-delay:-4.78s;--g:58deg"><rect x="114.0" y="0" width="10.9" height="10.9" rx="2.5" fill="currentColor"/></g>
+</g></svg>
