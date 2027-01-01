@@ -107,13 +107,14 @@ const PIXEL = {
   ' ': '00000 00000 00000 00000 00000 00000 00000'
 }
 
-// Cuadritos de contribuciones que escriben una palabra
+// Cuadritos de contribuciones que escriben una palabra, con el personaje saludando al costado.
+// saludo.webp es una tira de 32 dibujos que se pasan uno por uno.
 function cuadritos(palabra) {
   const letras = [...palabra.toUpperCase()].filter(l => PIXEL[l])
   const usados = letras.length * 6 - 1
-  const columnas = Math.max(53, usados + 4), filas = 11, paso = 17
-  const inicio = Math.floor((columnas - usados) / 2)
-  const pinta = (c, t) => t ? `fill="${color(c / columnas)[t > 2 ? 1 : 0]}"` : `fill="${color(c / columnas)[0]}" fill-opacity=".68"`
+  const columnas = Math.max(47, usados) + 19, filas = 11, paso = 17, sube = 44
+  const inicio = Math.max(2, Math.floor((columnas - 17 - usados) / 2))
+  const pinta = (c, t) => t ? `fill="${color((c - inicio) / usados)[t > 2 ? 1 : 0]}"` : `fill="${color((c - inicio) / usados)[0]}" fill-opacity=".68"`
   const r = azar(77)
   let fondo = '', letra = ''
 
@@ -122,16 +123,20 @@ function cuadritos(palabra) {
     const prendido = k >= 0 && l && k % 6 < 5 && f > 1 && f < 9 && PIXEL[l].split(' ')[f - 2][k % 6] === '1'
     const sitio = `x="${c * paso + 14}" y="${f * paso + 14}" width="14" height="14" rx="3"`
     if (prendido) letra += `<rect class="l" ${sitio} ${pinta(c, Math.floor(r() * 4))} style="animation-delay:${(c * 0.045 + r() * 0.25 - 7).toFixed(2)}s"/>`
-    else if (r() < 0.13) fondo += `<rect class="b" ${sitio} fill="${color(c / columnas)[0]}" fill-opacity="${r() < 0.6 ? 0.28 : 0.45}" style="animation-delay:${(-r() * 5).toFixed(2)}s"/>`
+    else if (r() < 0.13) fondo += `<rect class="b" ${sitio} fill="${color((c - inicio) / usados)[0]}" fill-opacity="${r() < 0.6 ? 0.28 : 0.45}" style="animation-delay:${(-r() * 5).toFixed(2)}s"/>`
   }
 
   const w = columnas * paso + 25, h = filas * paso + 25
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${limpio(palabra)}">
+  const alto = h + sube - 2, largo = alto * 390 / 360
+  const tira = fs.readFileSync(path.join(carpeta, 'saludo.webp')).toString('base64')
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-sube} ${w} ${h + sube}" role="img" aria-label="${limpio(palabra)}">
 <style>
 rect{transform-box:fill-box;transform-origin:center}
 .l{animation:l 9s infinite}.b{animation:b 5s ease-in-out infinite}.o{animation:o 9s linear infinite}
 @keyframes l{0%,2%{opacity:0;transform:translateY(-46px) scale(.3)}8%{opacity:1;transform:translateY(0) scale(1.25)}11%,44%{opacity:1;transform:none}47%{transform:translateY(-6px) scale(1.15)}50%,84%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(34px) scale(.3)}}
 @keyframes b{50%{opacity:.25}}
+.s{animation:s 3.2s steps(32) infinite}
+@keyframes s{to{transform:translateX(${(-largo * 32).toFixed(1)}px)}}
 @keyframes o{0%,24%{transform:translateX(-220px)}48%,100%{transform:translateX(${w + 40}px)}}
 </style>
 <defs><pattern id="p" x="14" y="14" width="${paso}" height="${paso}" patternUnits="userSpaceOnUse"><rect width="14" height="14" rx="3" fill="#161d29"/></pattern>
@@ -141,6 +146,7 @@ rect{transform-box:fill-box;transform-origin:center}
 ${fondo}
 ${letra}
 <rect class="o" width="180" height="${h}" fill="url(#g)"/></g>
+<svg x="${(w - largo - 8).toFixed(1)}" y="${-sube}" width="${largo.toFixed(1)}" height="${alto}"><image class="s" width="${(largo * 32).toFixed(1)}" height="${alto}" href="data:image/webp;base64,${tira}"/></svg>
 </svg>
 `
 }
