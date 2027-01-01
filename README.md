@@ -1,4 +1,4 @@
-<img src="imagenes/banner.gif" width="100%" alt="Tres escenas de una persona programando, y en cada una aparece el nombre JHOSEP">
+<img src="imagenes/banner.webp" width="100%" alt="Tres escenas de una persona programando, y en cada una aparece el nombre JHOSEP">
 
 <img src="imagenes/caida-1.svg" width="100%" alt="">
 

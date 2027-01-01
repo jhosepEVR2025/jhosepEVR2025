@@ -221,7 +221,7 @@ function readme() {
   const cae = n => `<img src="imagenes/caida-${n}.svg" width="100%" alt="">`
   const cierre = `<img src="imagenes/cierre.svg" width="100%" alt="${limpio(datos.cierre)}">`
 
-  return `<img src="imagenes/banner.gif" width="100%" alt="Tres escenas de una persona programando, y en cada una aparece el nombre JHOSEP">
+  return `<img src="imagenes/banner.webp" width="100%" alt="Tres escenas de una persona programando, y en cada una aparece el nombre JHOSEP">
 
 ${cae(1)}
 
