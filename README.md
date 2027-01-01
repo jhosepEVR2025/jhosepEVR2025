@@ -1,26 +1,59 @@
-<div align="center">
+<img src="imagenes/banner.gif" width="100%" alt="Una persona programa y los cuadritos verdes de sus commits forman el nombre JHOSEP">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,50:8B0000,100:FF0000&height=200&section=header&text=JHOSEP&fontSize=80&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=El%20c%C3%B3digo%20no%20se%20escribe.%20Se%20dicta.&descAlignY=58&descSize=20" />
+<img src="imagenes/caida-1.svg" width="100%" alt="">
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=1000&color=FF0000&center=true&vCenter=true&width=700&lines=%F0%9F%93%93+Yo+controlo+el+sistema...;%E2%9C%92%EF%B8%8F+El+sistema+no+me+controla+a+m%C3%AD.;%F0%9F%91%81%EF%B8%8F+Desde+las+sombras%2C+todo+lo+veo." alt="Typing SVG" />
-</a>
+# Hola, soy Jhosep
 
-<br><br>
+Estudio desarrollo full stack en Huancayo, Perú. Hago piezas visuales para web que puedes copiar, pegar y adaptar a tu proyecto.
 
-<img src="https://img.shields.io/badge/ESTADO-Genio-8B0000?style=for-the-badge&logo=bookstack&logoColor=white" />
-<img src="https://img.shields.io/badge/MENTE-Sombr%C3%ADa-000000?style=for-the-badge&logo=ghost&logoColor=FF0000" />
-<img src="https://img.shields.io/badge/PODER-Absoluto-8B0000?style=for-the-badge&logo=target&logoColor=white" />
+## Proyectos
 
-</div>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jhosepEVR2025/patitas-3d-login"><img src="imagenes/proyecto-patitas-3d-login.svg" width="100%" alt="Patitas 3D"></a>
+      <h3><a href="https://github.com/jhosepEVR2025/patitas-3d-login">Patitas 3D</a></h3>
+      Un login con un perrito que se tapa los ojos cuando escribes tu contraseña.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jhosepEVR2025/maquina-404"><img src="imagenes/proyecto-maquina-404.svg" width="100%" alt="Máquina 404"></a>
+      <h3><a href="https://github.com/jhosepEVR2025/maquina-404">Máquina 404</a></h3>
+      Una página de error que se juega: la cápsula que atrapas te lleva a otra página.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jhosepEVR2025/robot-de-lenguajes"><img src="imagenes/proyecto-robot-de-lenguajes.svg" width="100%" alt="Robot de lenguajes"></a>
+      <h3><a href="https://github.com/jhosepEVR2025/robot-de-lenguajes">Robot de lenguajes</a></h3>
+      Cada lenguaje que sabes es una parte del robot. Si lo apagas, esa parte se cae.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/jhosepEVR2025/-valle-vivo"><img src="imagenes/proyecto-valle-vivo.svg" width="100%" alt="Valle vivo"></a>
+      <h3><a href="https://github.com/jhosepEVR2025/-valle-vivo">Valle vivo</a></h3>
+      Un fondo 3D que cambia con la hora, el clima y la estación del año.
+    </td>
+  </tr>
+</table>
 
-<br>
+<img src="imagenes/caida-2.svg" width="100%" alt="">
 
-## 📓 Sobre mí
+## Más proyectos
 
-```yaml
-nombre: JHOSEP
-alias: "El que escribe en las sombras"
-misión: Dominar la tecnología, línea por línea
-regla: "Quien controla el código, controla el mundo."
-estado: Observando...
+| Proyecto | Qué es |
+|---|---|
+| [novedades-vanessa](https://github.com/jhosepEVR2025/novedades-vanessa) | Demo de una tienda online |
+| [ghost-dev](https://github.com/jhosepEVR2025/ghost-dev) | Demo de mi portafolio |
+
+<img src="imagenes/caida-3.svg" width="100%" alt="">
+
+## Con qué trabajo
+
+<img src="imagenes/lenguajes.svg" width="100%" alt="HTML, CSS, JavaScript, React, Tailwind, Three.js, Supabase, SQL, Git, Vite">
+
+<img src="imagenes/caida-4.svg" width="100%" alt="">
+
+## Contacto
+
+<a href="https://www.linkedin.com/in/jhosep-edward-villegas-rodr%C3%ADguez-18bb93324"><img src="imagenes/cierre.svg" width="100%" alt="HABLEMOS"></a>
+
+[Escríbeme por LinkedIn](https://www.linkedin.com/in/jhosep-edward-villegas-rodr%C3%ADguez-18bb93324)
